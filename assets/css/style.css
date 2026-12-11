@@ -1,0 +1,376 @@
+/* Todo List MVC · style.css
+   File ini SUDAH JADI. Kamu tidak perlu mengubahnya.
+   Fokus praktikum ada di PHP (Model, Controller) dan HTML (View).
+
+   Class yang bisa kamu pakai saat menulis View:
+
+     .kartu                    kotak putih pembungkus bagian halaman
+     .flash                    pesan sukses berwarna hijau (hilang sendiri setelah 4 detik)
+     .kosong                   pesan "belum ada todo"
+     .field / .error           pembungkus satu isian / pesan error di bawah isian
+     .radio-group / .radio     kelompok pilihan radio
+     .checkbox-group / .checkbox
+                               kelompok pilihan checkbox
+     .tombol                   tombol biru
+       .tombol-sekunder        tombol putih (Edit, Batal)
+       .tombol-bahaya          tombol merah (Hapus)
+       .tombol-kecil           ukuran kecil, untuk tombol di dalam daftar
+     .todo-list                <ul> daftar todo
+     .todo                     <li> satu todo; beri atribut data-prioritas="Tinggi"
+                               supaya garis kirinya berwarna sesuai prioritas
+     .todo-isi                 bagian kiri: judul + info
+     .todo-judul               judul todo
+     .todo-meta / .badge       baris info kecil (kategori, prioritas)
+     .todo-aksi                bagian kanan: tombol-tombol aksi
+     .is-done                  tambahkan ke .todo yang sudah selesai (judul dicoret)
+     .label-list / .label-chip daftar label kecil di bawah judul todo */
+
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --input-border: #cbd5e1;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --ok-text: #166534;
+  --ok-soft: #f0fdf4;
+  --ok-border: #bbf7d0;
+  --rendah: #16a34a;
+  --sedang: #d97706;
+  --tinggi: #dc2626;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- kepala dan kaki aplikasi ---------- */
+
+.app-header {
+  padding: 16px;
+  text-align: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--primary);
+}
+
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.wadah {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+.app-footer {
+  padding: 0 16px 24px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- kartu ---------- */
+
+.kartu {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.kartu h1,
+.kartu h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+/* ---------- form ---------- */
+
+.field {
+  margin: 0 0 14px;
+}
+
+fieldset.field {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > label,
+.field > legend {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.radio-group,
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.radio,
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.error {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  color: var(--danger);
+}
+
+/* isian yang punya pesan error ikut berwarna merah, tanpa class tambahan */
+.field:has(.error) input[type="text"],
+.field:has(.error) select {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+.aksi-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- tombol ---------- */
+
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--primary);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tombol:hover {
+  background: var(--primary-dark);
+}
+
+.tombol-sekunder {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.tombol-sekunder:hover {
+  background: var(--bg);
+}
+
+.tombol-bahaya {
+  color: var(--danger);
+  background: var(--surface);
+  border-color: #fecaca;
+}
+
+.tombol-bahaya:hover {
+  background: var(--danger-soft);
+}
+
+.tombol-kecil {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+/* ---------- pesan ---------- */
+
+.flash {
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--ok-text);
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
+  border-radius: var(--radius);
+  transition: opacity 0.4s;
+}
+
+.flash.hilang {
+  opacity: 0;
+}
+
+.kosong {
+  margin: 0;
+  padding: 24px 12px;
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+}
+
+/* ---------- daftar todo ---------- */
+
+.todo-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--muted);
+  border-radius: 10px;
+}
+
+.todo[data-prioritas="Rendah"] {
+  border-left-color: var(--rendah);
+}
+
+.todo[data-prioritas="Sedang"] {
+  border-left-color: var(--sedang);
+}
+
+.todo[data-prioritas="Tinggi"] {
+  border-left-color: var(--tinggi);
+}
+
+.todo-isi {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.todo-judul {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.todo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.todo-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.todo-aksi form {
+  margin: 0;
+}
+
+/* todo yang sudah selesai */
+.todo.is-done {
+  background: var(--bg);
+}
+
+.todo.is-done .todo-judul {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* label todo */
+.label-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.label-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border-radius: 999px;
+}
+
+/* ---------- layar lebih lebar ---------- */
+
+@media (min-width: 640px) {
+  .wadah {
+    padding-top: 32px;
+  }
+
+  .kartu {
+    padding: 24px;
+  }
+}
