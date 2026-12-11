@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Todo List MVC
 
 PjBL 1 · Praktikum Pemrograman Web Dasar (F12.76305) · Minggu 11–12
@@ -39,3 +40,7 @@ todo-list-mvc/
 - [ ] Hapus todo
 - [ ] Tandai selesai/belum (challenge)
 - [ ] Label todo (challenge)
+=======
+# todo-list-mvc
+ini adalah web php saya
+>>>>>>> d01146c49210e1420a66c2f78beb3ea966051665
